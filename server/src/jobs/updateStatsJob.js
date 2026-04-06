@@ -5,7 +5,7 @@ const { fetchLeetCodeStats } = require('../services/leetcodeService');
 
 console.log("Cron file loaded...");
 const startJob = () => {
-    cron.schedule('* * * * *', async () => {
+    cron.schedule('0 */6 * * *', async () => {
     console.log("Cron running...");
 
         const users = await User.find();

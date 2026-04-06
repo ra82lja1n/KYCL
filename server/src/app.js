@@ -1,20 +1,14 @@
+const express = require("express");
+const cors = require("cors");
 
-const express = require('express');
 const app = express();
+
+app.use(cors()); 
 
 app.use(express.json());
 
-// Import Routes
-const userRoutes = require('./routes/userRoutes');
-
-const statsRoutes = require('./routes/statsRoutes');
-
-app.use('/api/users', userRoutes);
-app.use('/api/stats', statsRoutes);
-
-
-app.get('/', (req, res) => {
-    res.send('api i Running');
-});
+// your routes
+app.use("/api/users", require("./routes/userRoutes"));
+app.use("/api/stats", require("./routes/statsRoutes"));
 
 module.exports = app;
